@@ -1,0 +1,19 @@
+You type a website → browser wants to send a GET request.
+Browser first creates a TCP connection with the server.(tcp is 4th level,used to connect devices, application or top layer is http)in OSI MODEL
+Browser sends (I want to connect).
+Server replies (You can connect to me.)
+Browser replies (I am connecting to u)
+Now the handshake is complete.
+Only after this, the browser sends GET request to server
+this is done on every axios.get or post or any other connection.Hence its slow and non persistent
+
+http, websockets use TCP protocol to form connection. http is not persistent. WS is persistent(it lasts long), full-duplex = the server can as well send mssg when required, in http user asks the server then only server responsd, in WS the server can itself send as many mssg as required also user can send many messages.
+
+when u need alot of data that needed to be send on regular basis on short interval then do WS , bcoz http has to do 3 handshake every time hence dumb thing
+
+lets say person a send "hi there" http stores it ,now how can http send it to person b ? as http is not 2 way , so until the browser of user b sends get req to server , then only he can see otherwise no.
+in WS when person a sends then socket can send this mssg to person b browser.
+
+u can do this,use polling/long polling in http
+polling is like constantly asking the server "is there any new mssg for me" constantly, this is resource extensive as browser is again and again polling the server.
+
